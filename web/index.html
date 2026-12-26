@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#dfe7ec" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1b262e" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>وصلة</title>
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="join" hidden>
+  <form id="pinForm">
+    <h1>اربط هذا الجهاز بالكمبيوتر</h1>
+    <p>افتح وصلة على الكمبيوتر واضغط «ربط جهاز»، ثم اكتب الأرقام الستة الظاهرة هناك.</p>
+    <label for="pin">رمز الربط</label>
+    <input id="pin" inputmode="numeric" autocomplete="off" maxlength="6" dir="ltr">
+    <p class="err" id="pinErr" role="alert"></p>
+    <button class="primary">ربط الجهاز</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <button class="end" id="meBtn" title="تغيير اسم هذا الجهاز"><span id="meName"></span></button>
+    <div class="cable" id="cable" role="status"><i></i><span id="cableText"></span><i></i></div>
+    <div class="end" id="peer"></div>
+    <button class="icon" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div id="menu" hidden>
+      <button id="mPair" data-host>ربط جهاز</button>
+      <button id="mShared">المجلد المشترك</button>
+      <button id="mNotify">تفعيل الإشعارات</button>
+      <button id="mMute">كتم صوت التنبيهات</button>
+      <button id="mName">تغيير اسم هذا الجهاز</button>
+      <button id="mClear" data-host>مسح المحادثة</button>
+      <button id="mQuit" data-host>إيقاف البرنامج</button>
+    </div>
+  </header>
+
+  <section id="log" aria-live="polite" tabindex="0" aria-label="المحادثة"></section>
+
+  <footer>
+    <form id="form">
+      <button type="button" class="icon" id="attach" aria-label="إرسال ملفات">
+        <svg viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></button>
+      <button type="button" class="icon" id="nudge" aria-label="تنبيه الطرف الآخر" title="تنبيه الطرف الآخر" aria-expanded="false" aria-controls="tones">
+        <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg></button>
+      <textarea id="text" rows="1" dir="auto" placeholder="اكتب رسالة أو الصق رابطاً" aria-label="الرسالة"></textarea>
+      <button class="primary icon" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+    </form>
+    <div id="tones" hidden>
+      <p>نبّه الطرف الآخر بنغمة</p>
+      <button data-tone="bell">جرس</button>
+      <button data-tone="horn">بوري لطيف</button>
+      <button data-tone="chime">نغمة هادئة</button>
+      <button data-tone="knock">طرق الباب</button>
+    </div>
+    <input type="file" id="files" multiple hidden>
+  </footer>
+</div>
+
+<div id="drop" hidden>أفلت الملفات هنا لإرسالها</div>
+
+<dialog id="pairDlg" aria-labelledby="pairH">
+  <h2 id="pairH">ربط جهاز</h2>
+  <p>انسخ رابط الدعوة وأرسله إلى الجهاز الآخر، أو امسح الرمز بكاميرا الجوال. يجب أن يكون الجهازان على الشبكة نفسها.</p>
+  <button class="primary wide" id="copyInvite">نسخ رابط الدعوة</button>
+  <canvas id="qr" width="400" height="400" role="img" aria-label="رمز QR لربط الجهاز"></canvas>
+  <p>أو افتح هذا العنوان في متصفح الجهاز الآخر واكتب الرمز:</p>
+  <p class="manual"><bdi id="addr" dir="ltr"></bdi><strong id="pinShow" dir="ltr"></strong></p>
+  <label id="ipRow" hidden>لا تفتح الصفحة؟ جرّب عنواناً آخر
+    <select id="ipSel" dir="ltr"></select></label>
+  <div id="devs"></div>
+  <form method="dialog"><button>تم</button></form>
+</dialog>
+
+<dialog id="shDlg" aria-labelledby="shH">
+  <h2 id="shH">المجلد المشترك</h2>
+  <p id="shP"></p>
+  <div class="row"><button class="primary" id="shAdd">إضافة ملفات</button><button id="shOpen" data-host>فتح المجلد</button></div>
+  <div id="shList"></div>
+  <form method="dialog"><button>إغلاق</button></form>
+</dialog>
+
+<dialog id="nameDlg" aria-labelledby="nameH">
+  <h2 id="nameH">اسم هذا الجهاز</h2>
+  <form id="nameForm">
+    <input id="nameIn" maxlength="30" dir="auto" aria-labelledby="nameH">
+    <p class="err" id="nameErr" role="alert"></p>
+    <div class="row"><button class="primary">حفظ</button><button type="button" id="nameNo">إلغاء</button></div>
+  </form>
+</dialog>
+
+<dialog id="askDlg" aria-labelledby="askH">
+  <h2 id="askH"></h2><p id="askP"></p>
+  <form method="dialog" class="row"><button class="primary" value="yes" id="askYes"></button><button value="no">إلغاء</button></form>
+</dialog>
+
+<div id="alert" role="alertdialog" aria-labelledby="alertT" hidden>
+  <div><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><h2 id="alertT"></h2><div class="row"><button class="primary" id="alertHere">الرد بـ «أنا هنا»</button><button id="alertNo">إغلاق</button></div></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="/qrcode.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
