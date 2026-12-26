@@ -1,3 +1,4 @@
+// Copyright (C) 2026 @coder480 (https://t.me/coder480)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package main

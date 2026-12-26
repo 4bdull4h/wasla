@@ -32,6 +32,7 @@ header{position:relative;display:flex;align-items:center;padding:10px max(14px,e
 #menuBtn{margin-inline-start:12px}
 #menu{position:absolute;top:calc(100% - 2px);inset-inline-end:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;display:grid;min-width:210px;box-shadow:0 10px 30px #0b1a2433}
 #menu button{border:0;background:none;text-align:start;border-radius:5px;padding:6px 12px}
+#by{border-top:1px solid var(--line);margin-top:6px;padding:10px 12px 6px;font-size:13px;color:var(--soft);text-underline-offset:3px}
 #menu button:hover{background:var(--bg)}
 
 #log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,calc(50% - 400px));display:flex;flex-direction:column;gap:4px}

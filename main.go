@@ -1,3 +1,4 @@
+// Copyright (C) 2026 @coder480 (https://t.me/coder480)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // وصلة: محادثة ونقل ملفات بين الأجهزة على الشبكة المنزلية.
@@ -35,7 +36,7 @@ import (
 var webFS embed.FS
 
 const (
-	version    = "1.2"
+	version    = "1.2.1"
 	basePort   = 8765
 	cookieName = "wasla"
 	maxText    = 200_000
